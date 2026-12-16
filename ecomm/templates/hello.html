@@ -1,0 +1,41 @@
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Templates</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <h1>Templates as a Response</h1>
+    <p>{{greet}}</p>
+    {% comment %}
+    {% if x > y %}
+        <p>in IF block</p>
+        <p>{{x}} is greater</p>
+    {% else %}
+        <p>in ELSE block</p>
+        <p>{{y}} is greater</p>
+    {% endif %}
+    
+
+    {% for x in l %}
+        <p>{{x}} </p>
+    {% endfor %}
+    {% endcomment %}
+
+    {% for x in products %}
+        <strong>ID:</strong>&nbsp;&nbsp;{{forloop.counter}} <br>
+        <strong>Name:</strong>&nbsp;&nbsp;{{x.name}} <br>
+        <strong>Category:</strong>&nbsp;&nbsp;{{x.cat}} <br>
+        <strong>Price:</strong>&nbsp;&nbsp;{{x.price}} <br>
+        <hr>
+    {% endfor %}
+
+    <button onclick="greet()">Click Me</button><br>
+    <img src="{% static 'images/headphones.jpg' %}" alt="headphones" title="myimage" width="250px" height="200px">
+
+    <script src="{% static 'js/main.js' %}"></script>
+
+</body>
+</html>

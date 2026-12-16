@@ -1,0 +1,50 @@
+{% load static %}
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+    <link rel="stylesheet" href="{% static 'assets/css/bootstrap.min.css' %}">
+</head>
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 shadow mt-3 p-4 mx-auto">
+                <h2 class="text-center">Login</h2>
+                {% if errormsg %}
+                    <div class="alert alert-danger">
+                        {{errormsg}}
+                    </div>
+                {% endif %}
+                <form method="POST" action="/login">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="Input1" class="form-label">Username: </label>
+                        <input type="email" name="uname" class="form-control" id="Input1" placeholder="Enter Username">
+                    </div> <!-- username ends here -->
+                    <div class="mb-3">
+                        <label for="Input2" class="form-label">Password: </label>
+                        <input type="password" name="upass" class="form-control" id="Input2" placeholder="Enter Password" >
+                    </div> <!-- password ends here -->
+                    
+
+                    <div class="mb-3">
+                        <input type="submit" class="btn btn-success" value="Login" >
+                    </div>
+                    Not User? <a href="/register" style="text-decoration: none;">Register</a>
+
+                    {% if success %}
+                    <div class="alert alert-success">
+                        {{success}}
+                    </div>
+                    {% endif %}
+
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'assets/js/bootstrap.min.js' %}"></script>
+</body>
+</html>

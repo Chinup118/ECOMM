@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block 'main' %}
+
+<!--Header ends -->
+
+        <!-- MAin content starts -->
+         <div class="row mt-5">
+            <div class="col-md-6">
+                <img src="{% static 'assets/images/mobile.webp' %}" class="card-img-top" alt="">
+            </div>
+            <div class="col-md-6">
+                <p><strong>Product Name: &nbsp;&nbsp;</strong>Vivo 1</p>
+                <p><strong>Price: &nbsp;&nbsp;</strong>55,000</p>
+                <p><strong>Category: &nbsp;&nbsp;</strong>Mobiles</p>
+                <p><strong>Product Description: &nbsp;&nbsp;</strong>Best in Market</p>
+                <a href="#" class="btn btn-danger">Add to Cart</a>&nbsp;
+                <a href="/viewcart" class="btn btn-danger">View Cart</a>&nbsp;
+                <a href="/" class="btn btn-danger">Shop More</a>&nbsp;
+
+            </div>
+        </div>
+
+        <!-- Main content ends -->
+
+{% endblock 'main' %}
